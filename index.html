@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense & Budget Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-top">
+        <h1>My Budget</h1>
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+      </div>
+      <div class="balance-card">
+        <span class="balance-label">Total Balance</span>
+        <span class="balance-amount" id="balance">$0.00</span>
+        <div class="balance-row">
+          <div class="balance-sub income">
+            <span class="sub-label">Income</span>
+            <span id="total-income">$0.00</span>
+          </div>
+          <div class="balance-sub expense">
+            <span class="sub-label">Expenses</span>
+            <span id="total-expense">$0.00</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Spending Limit -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Spending Limit</h2>
+        <button id="edit-limit-btn" class="text-btn">Edit</button>
+      </div>
+      <div id="limit-display" class="limit-display">
+        <div class="limit-bar-wrap">
+          <div class="limit-bar" id="limit-bar"></div>
+        </div>
+        <div class="limit-labels">
+          <span id="limit-spent-label">$0.00 spent</span>
+          <span id="limit-cap-label">Limit: —</span>
+        </div>
+      </div>
+      <div id="limit-form" class="limit-form hidden">
+        <input type="number" id="limit-input" placeholder="Monthly limit (e.g. 1000)" min="1" step="1" />
+        <button id="save-limit-btn" class="small-btn">Save</button>
+        <button id="remove-limit-btn" class="small-btn danger">Remove</button>
+      </div>
+    </section>
+
+    <!-- Monthly Summary -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Monthly Summary</h2>
+        <div class="month-nav">
+          <button id="prev-month" class="icon-btn" aria-label="Previous month">‹</button>
+          <span id="month-label" class="month-label"></span>
+          <button id="next-month" class="icon-btn" aria-label="Next month">›</button>
+        </div>
+      </div>
+      <div id="monthly-summary" class="monthly-summary"></div>
+    </section>
+
+    <!-- Chart -->
+    <section class="section">
+      <h2 class="section-title">Spending by Category</h2>
+      <div class="chart-container">
+        <canvas id="chart"></canvas>
+        <div id="chart-legend" class="chart-legend"></div>
+      </div>
+      <p id="no-expense-msg" class="empty-msg">No expenses yet.</p>
+    </section>
+
+    <!-- Add Transaction -->
+    <section class="section">
+      <h2 class="section-title">Add Transaction</h2>
+      <form id="transaction-form" class="form">
+        <input type="text" id="desc" placeholder="Description" required />
+        <input type="number" id="amount" placeholder="Amount" step="0.01" min="0.01" required />
+        <select id="type">
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
+        </select>
+        <select id="category"></select>
+        <div class="add-category-row">
+          <input type="text" id="new-category-input" placeholder="New category name" />
+          <button type="button" id="add-category-btn" class="small-btn">+ Add</button>
+        </div>
+        <button type="submit">Add Transaction</button>
+      </form>
+    </section>
+
+    <!-- Transaction History -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">History</h2>
+        <div class="history-controls">
+          <select id="sort-select" class="sort-select">
+            <option value="date">Date</option>
+            <option value="amount-desc">Amount ↓</option>
+            <option value="amount-asc">Amount ↑</option>
+            <option value="category">Category</option>
+          </select>
+          <button id="clear-btn" class="clear-btn">Clear All</button>
+        </div>
+      </div>
+      <ul id="transaction-list" class="transaction-list"></ul>
+      <p id="no-tx-msg" class="empty-msg">No transactions yet.</p>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
